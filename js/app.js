@@ -31,8 +31,15 @@ document.addEventListener("DOMContentLoaded", () => {
             const image = document.createElement("img");
             image.src = product.image;
             image.alt = product.alt || product.name;
+            image.width = 500;
+            image.height = 420;
             image.loading = "lazy";
-            image.onerror = () => { image.src = ""; image.alt = "Product image unavailable"; };
+            image.decoding = "async";
+            image.onerror = () => {
+                image.onerror = null;
+                image.removeAttribute("src");
+                image.alt = `${product.name} image unavailable`;
+            };
 
             const info = document.createElement("div");
             info.className = "product-info";

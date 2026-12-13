@@ -104,7 +104,7 @@ nav a:focus {
         rgba(27, 94, 32, 0.88),
         rgba(27, 94, 32, 0.88)
     ),
-    url("https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600")
+    url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&h=500&q=75")
     center/cover no-repeat;
 
     color: var(--white);
@@ -367,6 +367,11 @@ input:focus-visible {
 
     .hero {
         padding: 70px 15px;
+        background-image: linear-gradient(
+            rgba(27, 94, 32, 0.88),
+            rgba(27, 94, 32, 0.88)
+        ),
+        url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=960&h=720&q=75");
     }
 
     .hero p {
