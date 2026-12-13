@@ -1,0 +1,456 @@
+```css
+/* AI-assisted (ChatGPT), reviewed and tested by me */
+
+/* 1. CSS Variables */
+:root {
+    --primary-green: #2E7D32;
+    --dark-green: #1B5E20;
+    --light-cream: #FFF8E1;
+    --text-color: #1B1B1B;
+    --white: #FFFFFF;
+    --light-gray: #F5F5F5;
+    --border-color: #E0E0E0;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* 2. Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text-color);
+    background-color: var(--white);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 3. Header */
+header {
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    min-height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 15px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-green);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.logo span {
+    font-size: 28px;
+}
+
+/* 4. Navigation */
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+nav a:hover,
+nav a:focus {
+    color: var(--primary-green);
+}
+
+/* 5. Cart Summary */
+.cart-summary {
+    background-color: var(--light-cream);
+    color: var(--dark-green);
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* 6. Hero Section */
+.hero {
+    background: linear-gradient(
+        rgba(27, 94, 32, 0.88),
+        rgba(27, 94, 32, 0.88)
+    ),
+    url("https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600")
+    center/cover no-repeat;
+
+    color: var(--white);
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.shop-button {
+    display: inline-block;
+    background-color: var(--light-cream);
+    color: var(--dark-green);
+    text-decoration: none;
+    padding: 13px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.shop-button:hover {
+    background-color: var(--white);
+    transform: translateY(-3px);
+}
+
+/* 7. Products Section */
+.products-section {
+    padding: 70px 0;
+    background-color: var(--light-cream);
+}
+
+.products-section h2 {
+    text-align: center;
+    color: var(--dark-green);
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+/* 8. Search Box */
+.search-container {
+    max-width: 600px;
+    margin: 0 auto 25px;
+}
+
+.search-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 16px;
+    outline-offset: 3px;
+}
+
+.search-container input:focus {
+    border-color: var(--primary-green);
+}
+
+/* 9. Filter Buttons */
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.filter-buttons button {
+    padding: 10px 22px;
+    border: 1px solid var(--primary-green);
+    border-radius: 25px;
+    background-color: var(--white);
+    color: var(--primary-green);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.filter-buttons button:hover,
+.filter-buttons button:focus,
+.filter-buttons button.active {
+    background-color: var(--primary-green);
+    color: var(--white);
+}
+
+/* 10. Result Count and Status */
+#result-count {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #555555;
+}
+
+#status {
+    text-align: center;
+    margin-bottom: 15px;
+    color: var(--dark-green);
+}
+
+/* 11. Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+/* 12. Product Card */
+.product-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.product-card img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+    color: var(--dark-green);
+}
+
+.category {
+    color: #666666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: var(--primary-green);
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* 13. Add to Cart Button */
+.add-to-cart {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-green);
+    color: var(--white);
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.add-to-cart:hover {
+    background-color: var(--dark-green);
+}
+
+/* 14. About Section */
+.about-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: var(--white);
+}
+
+.about-section h2 {
+    color: var(--dark-green);
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.about-section p {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* 15. Footer */
+footer {
+    background-color: var(--dark-green);
+    color: var(--white);
+    text-align: center;
+    padding: 35px 20px;
+}
+
+footer h2 {
+    margin-bottom: 15px;
+}
+
+footer address {
+    font-style: normal;
+    margin-bottom: 10px;
+}
+
+footer p {
+    margin-bottom: 8px;
+}
+
+/* 16. Keyboard Accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #F9A825;
+    outline-offset: 3px;
+}
+
+/* 17. Tablet Layout: 600px and above */
+@media (min-width: 600px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 18. Desktop Layout: 1024px and above */
+@media (min-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* 19. Small Mobile Layout */
+@media (max-width: 599px) {
+    .header-container {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    .cart-summary {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 70px 15px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .products-section {
+        padding: 45px 0;
+    }
+
+    .products-section h2 {
+        font-size: 26px;
+    }
+}
+
+/* 20. Shopping Cart Section */
+.cart-section {
+    padding: 35px 0;
+    background-color: var(--white);
+}
+
+.cart-section h2 {
+    text-align: center;
+    color: var(--dark-green);
+    margin-bottom: 25px;
+}
+
+/* 21. Cart Items */
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px;
+    margin-bottom: 15px;
+    background-color: var(--light-cream);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    flex-wrap: wrap;
+}
+
+.cart-item h3 {
+    color: var(--dark-green);
+    font-size: 17px;
+}
+
+.cart-item p {
+    color: var(--primary-green);
+    font-weight: bold;
+}
+
+/* 22. Cart Buttons */
+.cart-item button {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--primary-green);
+    color: var(--white);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.cart-item button:hover {
+    background-color: var(--dark-green);
+}
+
+.cart-item button:last-child {
+    background-color: #D32F2F;
+}
+
+.cart-item button:last-child:hover {
+    background-color: #B71C1C;
+}
+
+/* 23. Mobile Shopping Cart */
+@media (max-width: 599px) {
+    .cart-item {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .cart-item h3 {
+        width: 100%;
+    }
+}
